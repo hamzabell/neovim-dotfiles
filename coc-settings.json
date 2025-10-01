@@ -1,0 +1,35 @@
+{
+    "languageserver": {
+        "godot": {
+            "host": "127.0.0.1",
+            "filetypes": ["gdscript"],
+            "port": 6005
+        }
+    },
+    "coc-clj": {
+        "linters": {
+            "clj-kondo": {
+                "command": "clj-kondo",
+                "args": ["--lint", "%file%"],
+                "sourceName": "clj-kondo",
+                "formatLines": 1,
+                "formatPattern": [
+                    "^[^:]+:(\\d+):(\\d+): (\\w+): (.*)$",
+                    {
+                        "line": 1,
+                        "column": 2,
+                        "message": 4,
+                        "security": 3
+                    }
+                ],
+                "securities": {
+                    "error": "error",
+                    "warning": "warning"
+                }
+            }
+        },
+        "filetypes": {
+            "clojure": ["clj-kondo"]
+        }
+    }
+}
